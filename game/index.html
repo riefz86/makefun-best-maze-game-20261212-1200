@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a maze of light and stone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage">
+    <canvas id="board" width="720" height="720" aria-label="Maze board"></canvas>
+    <div id="overlay">
+      <div id="card">
+        <div class="flame" aria-hidden="true"></div>
+        <h1>Lantern Labyrinth</h1>
+        <p class="tag">Carry the last lantern through the stone dark.<br>
+        Gather <b>3 sun shards</b> to wake the gate, then escape.</p>
+        <div class="diff" role="group" aria-label="Difficulty">
+          <button data-diff="0">Ember · 13×13</button>
+          <button data-diff="1" class="on">Flame · 17×17</button>
+          <button data-diff="2">Inferno · 21×21</button>
+        </div>
+        <button id="startBtn">Light the lantern</button>
+        <p class="keys">Move <kbd>W A S D</kbd> / <kbd>←↑↓→</kbd> · Click a corridor to walk there ·
+        Swipe or use the pad on touch · <kbd>P</kbd> pause · <kbd>R</kbd> new maze</p>
+        <p class="warn">Pale wisps drift the halls. Their touch steals 5 seconds.</p>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <aside id="hud">
+    <h2>Lantern<br>Labyrinth</h2>
+    <div class="stat"><span>Level</span><strong id="hLevel">1</strong></div>
+    <div class="stat"><span>Time</span><strong id="hTime">0:00.0</strong></div>
+    <div class="stat"><span>Steps</span><strong id="hSteps">0</strong></div>
+    <div class="stat"><span>Sun shards</span><strong id="hShards">◇ ◇ ◇</strong></div>
+    <div class="stat"><span>Gate</span><strong id="hGate">sealed</strong></div>
+    <div class="stat"><span>Best escape</span><strong id="hBest">—</strong></div>
+
+    <h3>Map — fills as you explore</h3>
+    <canvas id="minimap" width="220" height="220" aria-label="Explored map"></canvas>
+    <p id="compass">🧭 the lantern leans toward a shard…</p>
+
+    <div class="row">
+      <button id="pauseBtn">Pause</button>
+      <button id="newBtn">New maze</button>
+      <button id="soundBtn">Sound: on</button>
+    </div>
+
+    <div id="pad" aria-label="Touch pad">
+      <span></span><button data-dir="up">▲</button><span></span>
+      <button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+    </div>
+    <p class="foot">Every maze is grown fresh from its seed.<br>Same seed, same stone — race a friend.</p>
+  </aside>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
